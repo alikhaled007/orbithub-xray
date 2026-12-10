@@ -1,11 +1,11 @@
-import { parseRepo } from "./github/parse";
-import { fetchSnapshot } from "./github/fetch";
-import { fetchContents } from "./github/contents";
-import { fetchCommunity } from "./github/community";
-import { buildInput } from "./input";
-import { analyze } from "./analyze";
-import { redis } from "./redis";
-import type { XrayOutput } from "./types";
+import { parseRepo } from "./github/parse.js";
+import { fetchSnapshot } from "./github/fetch.js";
+import { fetchContents } from "./github/contents.js";
+import { fetchCommunity } from "./github/community.js";
+import { buildInput } from "./input.js";
+import { analyze } from "./analyze.js";
+import { redis } from "./redis.js";
+import type { XrayOutput } from "./types.js";
 
 export type XrayResult = XrayOutput & {
   repo: string;

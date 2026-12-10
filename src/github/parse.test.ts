@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseRepo } from "./parse";
+import { parseRepo } from "./parse.js";
 
 describe("parseRepo", () => {
   it("accepts owner/repo", () =>

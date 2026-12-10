@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { pickSuspicious } from "./contents";
+import { pickSuspicious } from "./contents.js";
 
 const snap = {
   owner: "a", repo: "b", branch: "main", treeSha: "x", truncated: false, languages: {},

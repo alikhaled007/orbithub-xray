@@ -1,4 +1,4 @@
-import type { RepoSnapshot, Community, XrayInput } from "./types";
+import type { RepoSnapshot, Community, XrayInput } from "./types.js";
 
 export const DEFAULT_CONFIG: XrayInput["config"] = {
   rules: [

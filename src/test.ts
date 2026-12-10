@@ -1,5 +1,5 @@
-import { parseRepo } from "./github/parse";
-import { fetchSnapshot } from "./github/fetch";
+import { parseRepo } from "./github/parse.js";
+import { fetchSnapshot } from "./github/fetch.js";
 
 const input = process.argv[2] ?? "expressjs/express";
 const { owner, repo } = parseRepo(input);

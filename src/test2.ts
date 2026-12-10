@@ -1,6 +1,6 @@
-import { parseRepo } from "./github/parse";
-import { fetchSnapshot } from "./github/fetch";
-import { fetchContents } from "./github/contents";
+import { parseRepo } from "./github/parse.js";
+import { fetchSnapshot } from "./github/fetch.js";
+import { fetchContents } from "./github/contents.js";
 
 const { owner, repo } = parseRepo(process.argv[2] ?? "expressjs/express");
 const snap = await fetchSnapshot(owner, repo);

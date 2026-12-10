@@ -1,5 +1,5 @@
-import { octokit } from "./client";
-import type { Community } from "../types";
+import { octokit } from "./client.js";
+import type { Community } from "../types.js";
 
 export async function fetchCommunity(owner: string, repo: string): Promise<Community> {
   const { data } = await octokit.rest.repos.getCommunityProfileMetrics({ owner, repo });

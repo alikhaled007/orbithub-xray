@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { parseRepo } from "./github/parse";
-import { fetchSnapshot } from "./github/fetch";
-import { fetchContents } from "./github/contents";
-import { fetchCommunity } from "./github/community";
-import { buildInput } from "./input";
-import { analyze } from "./analyze";
+import { parseRepo } from "./github/parse.js";
+import { fetchSnapshot } from "./github/fetch.js";
+import { fetchContents } from "./github/contents.js";
+import { fetchCommunity } from "./github/community.js";
+import { buildInput } from "./input.js";
+import { analyze } from "./analyze.js";
 
 const { owner, repo } = parseRepo(process.argv[2] ?? "expressjs/express");
 const snap = await fetchSnapshot(owner, repo);
