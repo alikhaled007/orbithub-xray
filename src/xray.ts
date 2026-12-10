@@ -21,8 +21,12 @@ export async function runXray(repoInput: string): Promise<XrayResult> {
 
   const key = `xray:${CACHE_VERSION}:${owner}/${repo}@${snap.treeSha}`;
   if (redis) {
-    const hit = await redis.get<XrayResult>(key);
-    if (hit) return hit;
+    try {
+      const hit = await redis.get<XrayResult>(key);
+      if (hit) return hit;
+    } catch (e: any) {
+      console.error("cache read failed:", e?.message);
+    }
   }
 
   const [community, contents] = await Promise.all([
@@ -40,6 +44,12 @@ export async function runXray(repoInput: string): Promise<XrayResult> {
     scannedAt: new Date().toISOString(),
   };
 
-  if (redis) await redis.set(key, result, { ex: 60 * 60 * 24 }); // keep for 1 day
+  if (redis) {
+    try {
+      await redis.set(key, result, { ex: 60 * 60 * 24 }); // keep for 1 day
+    } catch (e: any) {
+      console.error("cache write failed:", e?.message);
+    }
+  }
   return result;
 }
