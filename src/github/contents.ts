@@ -1,5 +1,5 @@
-import { octokit } from "./client";
-import type { RepoSnapshot, FileEntry } from "../types";
+import { octokit } from "./client.js";
+import type { RepoSnapshot, FileEntry } from "../types.js";
 
 const SUSPICIOUS = /(^|\/)(\.env[^/]*|[^/]+\.(json|ya?ml|pem|key|toml|ini))$/i;
 const IGNORED = /(^|\/)(node_modules|\.git)\/|package-lock\.json$/i;

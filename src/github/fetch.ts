@@ -1,5 +1,5 @@
-import { octokit } from "./client";
-import type { RepoSnapshot } from "../types";
+import { octokit } from "./client.js";
+import type { RepoSnapshot } from "../types.js";
 
 export async function fetchSnapshot(owner: string, repo: string): Promise<RepoSnapshot> {
   const { data: info } = await octokit.rest.repos.get({ owner, repo });
