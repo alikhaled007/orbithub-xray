@@ -7,5 +7,10 @@ const limiter = redis
 
 export async function allowed(ip: string): Promise<boolean> {
   if (!limiter) return true;
-  return (await limiter.limit(ip)).success;
+  try {
+    return (await limiter.limit(ip)).success;
+  } catch (e: any) {
+    console.error("rate limit failed:", e?.message);
+    return true; // never block users because of a Redis problem
+  }
 }
