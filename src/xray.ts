@@ -13,7 +13,7 @@ export type XrayResult = XrayOutput & {
   scannedAt: string;
 };
 
-const CACHE_VERSION = "v1"; // bump when rules or weights change
+const CACHE_VERSION = "v2"; // bump when rules or weights change
 
 export async function runXray(repoInput: string): Promise<XrayResult> {
   const { owner, repo } = parseRepo(repoInput);
