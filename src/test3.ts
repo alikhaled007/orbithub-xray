@@ -14,7 +14,7 @@ const [community, contents] = await Promise.all([
 ]);
 
 const input = buildInput(snap, community, contents);
-const output = JSON.parse(analyze(JSON.stringify(input)));
+const output = JSON.parse(await analyze(JSON.stringify(input)));
 
 console.log("Files:", input.files.length);
 console.log("Community:", input.community);
