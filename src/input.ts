@@ -1,9 +1,12 @@
 import type { RepoSnapshot, Community, XrayInput } from "./types.js";
 
+// Rule ids and default weights come from the C++ RuleFactory (Haneen's code).
 export const DEFAULT_CONFIG: XrayInput["config"] = {
   rules: [
     { id: "no-readme", weight: 15, enabled: true },
-    { id: "big-file", weight: 8, enabled: true },
+    { id: "no-license", weight: 10, enabled: true },
+    { id: "big-file", weight: 10, enabled: true },
+    { id: "junk-files", weight: 5, enabled: true },
     { id: "env-commit", weight: 30, enabled: true },
   ],
 };

@@ -35,7 +35,7 @@ export async function runXray(repoInput: string): Promise<XrayResult> {
   ]);
 
   const input = buildInput(snap, community, contents);
-  const output: XrayOutput = JSON.parse(analyze(JSON.stringify(input)));
+  const output: XrayOutput = JSON.parse(await analyze(JSON.stringify(input)));
 
   const result: XrayResult = {
     ...output,
